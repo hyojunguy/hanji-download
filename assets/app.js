@@ -21,7 +21,7 @@ const RELEASE = {
   assets: {
     dmg: { file: "hanji_0.1.0_universal.dmg", size: "14.7 MB", note: "Apple Silicon · Intel" },
     exe: { file: "hanji_0.1.0_x64-setup.exe", size: "7.0 MB", note: "64비트 설치 프로그램" },
-    msi: { file: "hanji_0.1.0_x64_en-US.msi", size: "7.4 MB", note: "64비트 관리자 배포용" },
+    msi: { file: "hanji_0.1.0_x64_en-US.msi", size: "7.5 MB", note: "64비트 관리자 배포용" },
   },
 };
 
