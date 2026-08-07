@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hanji 내려받기 — 문서가 이 기기를 벗어나지 않습니다</title>
+    <meta
+      name="description"
+      content="한글(HWP·HWPX), PDF, 이미지, 동영상을 내 컴퓨터 안에서 열고 변환하는 앱. macOS와 Windows용 설치 파일을 내려받으세요. 파일을 업로드하지 않습니다."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="hanji 내려받기 — 문서가 이 기기를 벗어나지 않습니다" />
+    <meta
+      property="og:description"
+      content="한글, PDF, 이미지, 동영상을 내 컴퓨터 안에서 열고 변환합니다. macOS·Windows 설치 파일."
+    />
+    <meta property="og:image" content="assets/og.svg" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/og.svg" />
+
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#download">내려받기로 건너뛰기</a>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="hanji">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="60" height="60" rx="8" fill="#008231" />
+          <g fill="none" stroke="#fcfaf7" stroke-width="5" stroke-linecap="round">
+            <path d="M32 12.5v4.5" />
+            <path d="M20.5 24h23" />
+          </g>
+          <circle cx="32" cy="40.5" r="9.5" fill="none" stroke="#fcfaf7" stroke-width="5" />
+        </svg>
+        <span class="brand-name">hanji</span>
+      </a>
+      <nav class="topnav" aria-label="주요">
+        <a href="#guide">설치 방법</a>
+        <a href="#use">사용법</a>
+        <a href="https://github.com/hyojunguy/hanji" rel="noopener">소스 코드</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ---------- hero ---------- -->
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">한글 · PDF · 이미지 · 동영상</p>
+          <h1 class="hero-title">문서가 이<br />기기를 벗어나지<br />않습니다</h1>
+          <p class="hero-sub">
+            변환하려고 파일을 어딘가에 올리는 일이 없습니다. 열고, 바꾸고, 저장하는 모든
+            과정이 이 컴퓨터 안에서 끝납니다. 인터넷을 꺼두고 써보셔도 됩니다.
+          </p>
+
+          <div class="downloads" id="download">
+            <a class="dl" data-os="mac" href="#" data-asset="dmg">
+              <svg class="dl-glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M16.4 12.7c0-2.2 1.8-3.3 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.8-.7 1.3 0 1.6.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4s-2.3-.9-2.3-3.4zM14.2 5.6c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="dl-text">
+                <strong class="dl-title">macOS용 내려받기</strong>
+                <small class="dl-meta" data-meta="dmg">Apple Silicon · Intel</small>
+              </span>
+            </a>
+
+            <a class="dl" data-os="win" href="#" data-asset="exe">
+              <svg class="dl-glyph" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 5.6l7.2-1v6.9H3V5.6zm0 12.8l7.2 1v-6.8H3v5.8zm8.4 1.2L21 21V12.5h-9.6v7.1zM11.4 3v7.4H21V2l-9.6 1z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="dl-text">
+                <strong class="dl-title">Windows용 내려받기</strong>
+                <small class="dl-meta" data-meta="exe">64비트 설치 프로그램</small>
+              </span>
+            </a>
+          </div>
+
+          <p class="dl-alt">
+            <span data-version>버전 0.1.0</span> · MIT 오픈소스 ·
+            <a href="#other">다른 설치 파일</a>
+          </p>
+        </div>
+
+        <!--
+          The window is tilted with CSS perspective rather than a 3D library.
+          A page whose entire argument is "this tool makes no requests" should
+          not pull a rendering engine off someone else's CDN to say so, and the
+          two things it needs from 3D — depth and a response to the pointer —
+          are transforms the browser already has.
+        -->
+        <div class="stage" id="stage">
+          <div class="scene">
+            <div class="window">
+              <div class="window-bar">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="window-title">hanji</span>
+              </div>
+              <img
+                src="shots/01-empty.png"
+                alt="hanji를 처음 열었을 때의 화면. 문서를 끌어다 놓으라는 안내와 열 수 있는 형식 목록이 보입니다."
+                width="1240"
+                height="800"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <!-- Lifted toward the viewer so the claim reads as a label on the app. -->
+            <figure class="float float-badge">
+              <img src="shots/04-badge.png" alt="전송 0이라고 표시된 배지" width="120" height="40" />
+              <figcaption>보낸 요청을 세어 보여줍니다</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- the claim, stated as something checkable ---------- -->
+      <section class="proof">
+        <div class="proof-inner">
+          <h2 class="section-title">믿어달라는 말 대신, 확인할 방법을 둡니다</h2>
+          <div class="proof-grid">
+            <article>
+              <h3>랜선을 뽑고 써보세요</h3>
+              <p>
+                설치한 다음 인터넷을 끄고 열어보시면 됩니다. 그대로 동작합니다. 서버가 하는
+                일이 하나라도 있었다면 여기서 멈췄을 겁니다.
+              </p>
+            </article>
+            <article>
+              <h3>앱이 스스로 세어 보여줍니다</h3>
+              <p>
+                화면 오른쪽 위 숫자는 이 앱이 바깥으로 보낸 요청의 개수입니다. 0이 아니면
+                빨갛게 바뀌고 어디로 보냈는지 알려줍니다.
+              </p>
+            </article>
+            <article>
+              <h3>코드가 공개되어 있습니다</h3>
+              <p>
+                내려받기 파일을 만든 코드가 그대로 GitHub에 있습니다. 통신을 담당하는
+                라이브러리가 아예 들어있지 않다는 것도 목록에서 보실 수 있습니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- install guide ---------- -->
+      <section class="guide" id="guide">
+        <h2 class="section-title">설치하는 방법</h2>
+        <p class="section-sub">
+          서명료를 내지 않은 앱이라 처음 열 때 한 번 경고가 뜹니다. 넘어가는 방법까지 적어
+          두었습니다.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="운영체제 선택">
+          <button role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true">
+            macOS
+          </button>
+          <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false">
+            Windows
+          </button>
+        </div>
+
+        <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+          <ol class="steps">
+            <li>
+              <h3>설치 파일을 내려받습니다</h3>
+              <p>
+                위의 <strong>macOS용 내려받기</strong>를 누르면 <code>.dmg</code> 파일이
+                받아집니다. Apple Silicon과 Intel 맥에서 모두 같은 파일을 씁니다.
+              </p>
+            </li>
+            <li>
+              <h3>받은 파일을 열고 앱을 옮깁니다</h3>
+              <p>
+                <code>.dmg</code>를 두 번 누르면 창이 열립니다. 안에 있는 hanji를
+                <strong>응용 프로그램</strong> 폴더로 끌어다 놓으세요.
+              </p>
+            </li>
+            <li class="step-warn">
+              <h3>처음 한 번은 이렇게 열어주세요</h3>
+              <p>
+                그냥 두 번 누르면 <q>확인되지 않은 개발자</q>라며 열리지 않습니다. 대신
+                <strong>hanji를 Control 키를 누른 채 클릭</strong>하고
+                <strong>열기</strong>를 고른 다음, 다시 한 번 <strong>열기</strong>를
+                누르세요. 두 번째부터는 그냥 열립니다.
+              </p>
+              <p class="aside">
+                애플에 연간 등록비를 내면 이 단계가 없어집니다. 아직 내지 않았고, 그 사실을
+                숨기는 것보다 방법을 적어두는 편이 낫다고 판단했습니다.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+          <ol class="steps">
+            <li>
+              <h3>설치 파일을 내려받습니다</h3>
+              <p>
+                위의 <strong>Windows용 내려받기</strong>를 누르면
+                <code>-setup.exe</code> 파일이 받아집니다. 64비트 윈도우용입니다.
+              </p>
+            </li>
+            <li class="step-warn">
+              <h3>파란 경고창이 뜨면</h3>
+              <p>
+                <q>Windows의 PC 보호</q>라는 창이 뜹니다. <strong>추가 정보</strong>를 누르면
+                아래에 <strong>실행</strong> 단추가 나타납니다. 그걸 누르시면 됩니다.
+              </p>
+              <p class="aside">
+                내려받은 사람이 아직 적은 프로그램에 윈도우가 붙이는 경고입니다. 코드 서명
+                인증서를 사면 없어집니다.
+              </p>
+            </li>
+            <li>
+              <h3>설치가 끝나면 시작 메뉴에 들어옵니다</h3>
+              <p>
+                설치 프로그램이 알아서 끝냅니다. 시작 메뉴에서 <strong>hanji</strong>를 찾아
+                여세요.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <details class="other" id="other">
+          <summary>다른 설치 파일이 필요하신가요</summary>
+          <ul class="other-list">
+            <li><a href="#" data-asset="dmg">macOS · .dmg</a> <span data-meta="dmg"></span></li>
+            <li><a href="#" data-asset="exe">Windows · .exe 설치 프로그램</a> <span data-meta="exe"></span></li>
+            <li><a href="#" data-asset="msi">Windows · .msi (회사 배포용)</a> <span data-meta="msi"></span></li>
+          </ul>
+          <p class="aside">
+            .msi는 여러 대에 한꺼번에 설치할 때 쓰는 형식입니다. 혼자 쓰실 거라면 .exe를
+            고르세요.
+          </p>
+        </details>
+      </section>
+
+      <!-- ---------- how to use ---------- -->
+      <section class="use" id="use">
+        <h2 class="section-title">쓰는 법은 세 단계입니다</h2>
+
+        <ol class="use-steps">
+          <li>
+            <div class="use-text">
+              <span class="use-num">1</span>
+              <h3>파일을 창 안에 끌어다 놓습니다</h3>
+              <p>
+                한글 문서, PDF, 사진, 동영상 모두 됩니다. 여러 개를 한꺼번에 놓으면 하나로
+                합치거나 GIF로 만들 수 있습니다.
+              </p>
+            </div>
+            <figure class="use-shot">
+              <img
+                src="shots/01-empty.png"
+                alt="파일을 끌어다 놓기 전의 hanji 화면"
+                width="1240"
+                height="800"
+                loading="lazy"
+              />
+            </figure>
+          </li>
+
+          <li>
+            <div class="use-text">
+              <span class="use-num">2</span>
+              <h3>바꿀 형식을 고릅니다</h3>
+              <p>
+                문서를 열면 그 문서로 만들 수 있는 것들이 위에 줄지어 나옵니다. 한글 문서라면
+                공공기관에서 요구하는 HWPX로, PDF라면 쪽별로 나누거나 필요한 쪽만 골라낼 수
+                있습니다.
+              </p>
+            </div>
+            <figure class="use-shot">
+              <img
+                src="shots/02-document.png"
+                alt="PDF 문서를 연 화면. 위쪽에 쪽별 이미지, 쪽 나누기 같은 변환 단추가 보입니다."
+                width="1240"
+                height="800"
+                loading="lazy"
+              />
+            </figure>
+          </li>
+
+          <li>
+            <div class="use-text">
+              <span class="use-num">3</span>
+              <h3>누르면 바로 저장됩니다</h3>
+              <p>
+                사진 여러 장을 놓으면 GIF를 어떤 느낌으로 만들지 고를 수 있습니다.
+                슬라이드쇼, 타임랩스, 왕복 재생처럼 쓰임새로 이름을 붙여 두었고, 고르는
+                순간 저장됩니다.
+              </p>
+            </div>
+            <figure class="use-shot">
+              <img
+                src="shots/03-presets.png"
+                alt="사진 세 장을 열었을 때 나오는 GIF 만들기 선택지들"
+                width="1240"
+                height="800"
+                loading="lazy"
+              />
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ---------- formats ---------- -->
+      <section class="formats">
+        <h2 class="section-title">열 수 있는 것들</h2>
+        <ul class="chips" aria-label="지원 형식">
+          <li>HWP</li><li>HWPX</li><li>HML</li><li>PDF</li><li>PNG</li><li>JPG</li>
+          <li>JPEG</li><li>WEBP</li><li>GIF</li><li>BMP</li><li>SVG</li><li>AVIF</li>
+          <li>MP4</li><li>M4V</li><li>MOV</li><li>WEBM</li>
+        </ul>
+        <p class="aside center">
+          동영상은 이 컴퓨터가 재생할 수 있는 것만 열립니다. 흔치 않은 코덱으로 만든 파일은
+          열리지 않을 수 있고, 자르기나 소리 편집은 없습니다.
+        </p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <p>
+          <strong>hanji</strong> · <span data-version>0.1.0</span> · MIT 라이선스
+        </p>
+        <p class="foot-links">
+          <a href="https://github.com/hyojunguy/hanji" rel="noopener">소스 코드</a>
+          <a href="https://github.com/hyojunguy/hanji/releases" rel="noopener">모든 버전</a>
+          <a href="https://github.com/hyojunguy/hanji/issues" rel="noopener">문제 알리기</a>
+        </p>
+        <p class="aside">브라우저에서 바로 쓰는 버전은 준비 중입니다.</p>
+      </div>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

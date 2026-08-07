@@ -1,0 +1,718 @@
+/*
+ * hanji download page.
+ *
+ * The palette, type scale and spacing are lifted from the app's own tokens so
+ * that clicking "내려받기" does not land you somewhere that looks like a
+ * different product. Warm paper rather than the dark gradient every developer
+ * tool landing page reaches for: the thing being sold is a paper tool, and the
+ * one saturated colour in the whole page is the seal green, spent only on the
+ * download button and the proof.
+ */
+
+:root {
+  --paper: #fcfaf7;
+  --paper-sunk: #f4f2ef;
+  --paper-raised: #ffffff;
+  --ink: #1a1814;
+  --ink-soft: #5a5854;
+  --ink-faint: #86837e;
+  --rule: #dcdad7;
+  --rule-strong: #bfbdb9;
+  --seal: #008231;
+  --seal-deep: #006124;
+  --seal-wash: rgba(0, 130, 49, 0.09);
+
+  --font-display: "Instrument Serif", "Nanum Myeongjo", ui-serif, Georgia, serif;
+  --font-ui: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shell: min(1200px, 100% - 3rem);
+  --radius: 6px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 260ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Korean line breaking. Browsers break Hangul between any two syllables, which
+ * splits words down the middle. keep-all restricts breaks to spaces, which is
+ * how Korean is actually set; break-word stays as the escape hatch for a long
+ * unspaced token.
+ */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+
+.section-sub {
+  color: var(--ink-soft);
+  margin: 0 0 2.5rem;
+  max-width: 52ch;
+}
+
+.aside {
+  color: var(--ink-faint);
+  font-size: 0.875rem;
+}
+
+.center {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 56ch;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: var(--shell);
+  margin-inline: auto;
+  padding-block: 1rem;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 4px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.topnav {
+  margin-left: auto;
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+.topnav a:hover {
+  color: var(--ink);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  width: var(--shell);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 6vw, 6rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  /* Deliberately larger than anything else on the page: the sentence is the
+     product, and the download button below it borrows its authority. */
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+
+.hero-sub {
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  max-width: 40ch;
+  margin: 0 0 2rem;
+}
+
+/* ---------- download buttons ---------- */
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  text-decoration: none;
+  min-height: 44px;
+  box-shadow: 0 1px 2px rgba(26, 24, 20, 0.06);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.dl:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 24, 20, 0.1), 0 2px 6px rgba(26, 24, 20, 0.06);
+  border-color: var(--ink-faint);
+}
+
+.dl:active {
+  transform: translateY(0);
+}
+
+/*
+ * The button for the visitor's own machine is the primary one. Presenting both
+ * identically makes every visitor do a small piece of work the page could have
+ * done for them, and the other platform stays right there for the case where
+ * the guess is wrong or they are downloading for someone else.
+ */
+.dl[data-primary] {
+  background: var(--seal);
+  border-color: var(--seal-deep);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 130, 49, 0.28);
+}
+
+.dl[data-primary]:hover {
+  background: var(--seal-deep);
+  box-shadow: 0 10px 28px rgba(0, 130, 49, 0.3);
+}
+
+.dl-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.dl-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.dl-title {
+  font-size: 0.975rem;
+  font-weight: 600;
+}
+
+.dl-meta {
+  font-size: 0.78rem;
+  opacity: 0.72;
+}
+
+.dl-alt {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+}
+
+.dl-alt a {
+  color: var(--ink-soft);
+}
+
+/* ---------- 3D stage ---------- */
+
+.stage {
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.scene {
+  position: relative;
+  transform-style: preserve-3d;
+  /* Set by app.js from pointer position; the defaults are the resting pose, so
+     the depth is present before any script runs and on a touch device. */
+  transform: rotateX(var(--rx, 7deg)) rotateY(var(--ry, -13deg)) rotateZ(var(--rz, 1.2deg));
+  transition: transform 400ms var(--ease);
+  will-change: transform;
+}
+
+.window {
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 2px 6px rgba(26, 24, 20, 0.06),
+    0 12px 28px rgba(26, 24, 20, 0.1),
+    0 48px 80px rgba(26, 24, 20, 0.14);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper-sunk);
+  border-bottom: 1px solid var(--rule);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rule-strong);
+}
+
+.window-title {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+}
+
+.float {
+  position: absolute;
+  margin: 0;
+  transform: translateZ(70px);
+}
+
+.float-badge {
+  right: -1.5rem;
+  bottom: 2rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.85rem;
+  box-shadow: 0 12px 30px rgba(26, 24, 20, 0.16);
+  max-width: 15rem;
+}
+
+.float-badge img {
+  width: 100px;
+}
+
+.float-badge figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- proof ---------- */
+
+.proof {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.proof-inner {
+  width: var(--shell);
+  margin-inline: auto;
+}
+
+.proof .section-title {
+  max-width: 20ch;
+  margin-bottom: 2.5rem;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+}
+
+.proof-grid h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: #7ee0a3;
+}
+
+.proof-grid p {
+  margin: 0;
+  color: #c9c6c1;
+  font-size: 0.95rem;
+}
+
+/* ---------- guide ---------- */
+
+.guide,
+.use,
+.formats {
+  width: var(--shell);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.tabs button {
+  font: inherit;
+  font-size: 0.925rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.5rem 1.1rem;
+  min-height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(26, 24, 20, 0.08);
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  max-width: 62ch;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 3.75rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.25rem;
+  top: 1.3rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* The step people get stuck on gets the accent, because it is the one that
+   decides whether the install finishes at all. */
+.steps li.step-warn {
+  border-color: var(--seal);
+  background: var(--seal-wash);
+}
+
+.steps li.step-warn::before {
+  background: var(--seal);
+}
+
+.steps h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.0625rem;
+}
+
+.steps p {
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.steps p:last-child {
+  margin-bottom: 0;
+}
+
+.steps code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+.other {
+  margin-top: 2rem;
+  max-width: 62ch;
+}
+
+.other summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 0.925rem;
+  padding: 0.5rem 0;
+}
+
+.other-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.925rem;
+}
+
+.other-list span {
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+/* ---------- use ---------- */
+
+.use-steps {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.use-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+}
+
+/* Alternating sides, so the page has a rhythm instead of three identical rows. */
+.use-steps li:nth-child(even) .use-text {
+  order: 2;
+}
+
+.use-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.use-text h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.use-text p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 38ch;
+}
+
+.use-shot {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  box-shadow: 0 10px 30px rgba(26, 24, 20, 0.09);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.use-shot:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(26, 24, 20, 0.13);
+}
+
+/* ---------- formats ---------- */
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 2rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  max-width: 44rem;
+}
+
+.chips li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.25rem 0.6rem;
+  background: var(--paper-raised);
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  border-top: 1px solid var(--rule);
+  background: var(--paper-sunk);
+  padding-block: 2.5rem;
+}
+
+.foot-inner {
+  width: var(--shell);
+  margin-inline: auto;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.foot-inner p {
+  margin: 0;
+}
+
+.foot-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.foot-links a {
+  color: var(--ink-soft);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  :root {
+    --shell: min(1200px, 100% - 2rem);
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    perspective: 1000px;
+  }
+
+  /* The tilt is dropped rather than reduced. At this width the window is nearly
+     full-bleed and a rotated edge clips against the viewport. */
+  .scene {
+    transform: none;
+  }
+
+  .float-badge {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    transform: none;
+  }
+
+  .use-steps li {
+    grid-template-columns: 1fr;
+  }
+
+  .use-steps li:nth-child(even) .use-text {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scene {
+    transform: none;
+  }
+}
