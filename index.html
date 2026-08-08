@@ -31,12 +31,17 @@
     <header class="topbar">
       <a class="brand" href="./" aria-label="hanji">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <rect x="2" y="2" width="60" height="60" rx="8" fill="#008231" />
-          <g fill="none" stroke="#fcfaf7" stroke-width="5" stroke-linecap="round">
-            <path d="M32 12.5v4.5" />
-            <path d="M20.5 24h23" />
+          <rect x="2" y="2" width="60" height="60" rx="10" fill="#ede3d2" />
+          <g stroke="#22252a" stroke-linecap="round" fill="none">
+            <path d="M14 18h22" stroke-width="5" />
+            <g stroke-width="3.5">
+              <path d="M14 28h34" />
+              <path d="M14 35h34" />
+              <path d="M14 42h22" />
+            </g>
           </g>
-          <circle cx="32" cy="40.5" r="9.5" fill="none" stroke="#fcfaf7" stroke-width="5" />
+          <rect x="41" y="44" width="13" height="13" rx="3" fill="#b23a2e"
+                transform="rotate(-9 47.5 50.5)" />
         </svg>
         <span class="brand-name">hanji</span>
       </a>
@@ -87,7 +92,7 @@
           </div>
 
           <p class="dl-alt">
-            <span data-version>버전 0.1.0</span> · MIT 오픈소스 ·
+            <span data-version>버전 0.2.0</span> · 무료 · 오픈소스 ·
             <a href="#other">다른 설치 파일</a>
           </p>
         </div>
@@ -275,11 +280,12 @@
           <li>
             <div class="use-text">
               <span class="use-num">2</span>
-              <h3>바꿀 형식을 고릅니다</h3>
+              <h3>인쇄하거나, 바꿀 형식을 고릅니다</h3>
               <p>
-                문서를 열면 그 문서로 만들 수 있는 것들이 위에 줄지어 나옵니다. 한글 문서라면
-                공공기관에서 요구하는 HWPX로, PDF라면 쪽별로 나누거나 필요한 쪽만 골라낼 수
-                있습니다.
+                문서를 열면 할 수 있는 일이 위에 줄지어 나옵니다. 맨 왼쪽이 인쇄입니다.
+                결재를 올리든 철을 하든 마지막은 종이라, 다른 프로그램을 한 번 더 거치지
+                않게 했습니다. 그 옆으로는 공공기관에서 요구하는 HWPX로 바꾸거나, PDF를
+                쪽별로 나누고 필요한 쪽만 골라내는 단추가 있습니다.
               </p>
             </div>
             <figure class="use-shot">
@@ -334,7 +340,7 @@
     <footer class="foot">
       <div class="foot-inner">
         <p>
-          <strong>hanji</strong> · <span data-version>0.1.0</span> · MIT 라이선스
+          <strong>hanji</strong> · <span data-version>0.2.0</span> · 소스 코드는 MIT · <a href="https://github.com/hyojunguy/hanji/blob/main/THIRD_PARTY_LICENSES.md" rel="noopener">함께 배포되는 구성 요소의 라이선스</a>
         </p>
         <p class="foot-links">
           <a href="https://github.com/hyojunguy/hanji" rel="noopener">소스 코드</a>

@@ -18,9 +18,19 @@
   --ink-faint: #86837e;
   --rule: #dcdad7;
   --rule-strong: #bfbdb9;
-  --seal: #008231;
-  --seal-deep: #006124;
-  --seal-wash: rgba(0, 130, 49, 0.09);
+  /*
+   * The seal, in the sense the mark means it: the red of a stamped document,
+   * not a brand green. The logo it used to match was a green tile, which read
+   * as a well-known spreadsheet, and the page kept the green after the mark
+   * gave it up.
+   *
+   * It is an accent, not the primary button. A red call to action reads as
+   * "stop" no matter how warm the red is, so the download button stays ink and
+   * the seal marks the step people actually get stuck on.
+   */
+  --seal: #b23a2e;
+  --seal-deep: #8e2c22;
+  --seal-wash: rgba(178, 58, 46, 0.08);
 
   --font-display: "Instrument Serif", "Nanum Myeongjo", ui-serif, Georgia, serif;
   --font-ui: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -253,15 +263,15 @@ a {
  * the guess is wrong or they are downloading for someone else.
  */
 .dl[data-primary] {
-  background: var(--seal);
-  border-color: var(--seal-deep);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 130, 49, 0.28);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 10px rgba(26, 24, 20, 0.26);
 }
 
 .dl[data-primary]:hover {
   background: var(--seal-deep);
-  box-shadow: 0 10px 28px rgba(0, 130, 49, 0.3);
+  box-shadow: 0 10px 28px rgba(26, 24, 20, 0.28);
 }
 
 .dl-glyph {

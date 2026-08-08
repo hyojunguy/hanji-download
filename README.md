@@ -1,51 +1,52 @@
 # hanji-download
 
-Download page for [hanji](https://github.com/hyojunguy/hanji) — a document
-viewer and converter that keeps files on the machine they are already on.
+*[English](README.en.md)*
 
-Live at **https://hyojunguy.github.io/hanji-download/**
+[hanji](https://github.com/hyojunguy/hanji) 다운로드 페이지입니다. hanji는 문서를 지금 있는
+기기 밖으로 내보내지 않는 문서 뷰어이자 변환기입니다.
 
-## Why this is a separate repository
+주소: **https://hyojunguy.github.io/hanji-download/**
 
-The app repository holds a build. This one holds a page about the build, and the
-two change on different clocks: a typo in an install instruction should not need
-a version bump, and a release should not need a redeploy of a marketing site.
-Keeping them apart also means GitHub Pages serves only what is meant to be
-public, rather than whatever happens to be in the app's `dist/`.
+## 왜 저장소를 나눴나
 
-## What is here
+앱 저장소는 빌드를 담고, 이 저장소는 그 빌드를 설명하는 페이지를 담습니다. 둘은 다른 시계로
+움직입니다. 설치 안내의 오타 하나를 고치자고 버전을 올릴 필요가 없고, 릴리스 한 번에 소개
+페이지를 다시 배포할 필요도 없습니다. 나눠 두면 GitHub Pages가 공개해도 되는 것만 서비스하게
+되는 이점도 있습니다. 앱의 `dist/`에 뭐가 들었든 상관없어집니다.
+
+## 무엇이 들어 있나
 
 ```
-index.html          the page
-assets/style.css    palette and type lifted from the app's own tokens
-assets/app.js       release metadata, OS guess, install tabs, hero tilt
-shots/              screenshots of the real app
+index.html          페이지
+assets/style.css    앱의 디자인 토큰에서 가져온 색과 서체
+assets/app.js       릴리스 정보, 사용 중인 OS 추정, 설치 안내 탭, 히어로 기울기
+shots/              실제 앱 화면
 ```
 
-No build step, no dependencies, no package.json. It is three files and some
-images, and GitHub Pages serves the directory as it is.
+빌드 단계도 의존성도 package.json도 없습니다. 파일 세 개와 이미지 몇 장이고, GitHub Pages가
+디렉터리를 그대로 내려줍니다.
 
-## Cutting a new release
+## 새 버전을 낼 때
 
-Edit the `RELEASE` object at the top of `assets/app.js` — version, filenames,
-sizes — and push. Every download link and every size label on the page is
-derived from it.
+`assets/app.js` 맨 위 `RELEASE` 객체에서 버전과 파일 이름과 크기를 고치고 푸시하면 됩니다.
+페이지의 모든 다운로드 링크와 크기 표시가 거기서 나옵니다.
 
-Sizes are written down rather than fetched from the GitHub API at load time. A
-page whose argument is that the app makes no outbound requests should not make
-one on every visit to find out how large a file is.
+크기를 GitHub API로 불러오지 않고 적어 두는 이유가 있습니다. 이 앱이 바깥으로 아무것도 안
+보낸다고 주장하는 페이지가, 파일 크기를 알아보려고 방문할 때마다 요청을 한 번씩 보내면
+말이 되지 않습니다.
 
-## Screenshots
+## 화면
 
-Everything under `shots/` is the real application, captured against the
-production build. The documents and images visible in them are synthetic
-fixtures generated for the purpose — no real document, photograph or personal
-file appears on this page.
+`shots/` 아래는 전부 실제 앱을 프로덕션 빌드로 띄워 찍은 것입니다. 화면에 보이는 문서와
+이미지는 이 용도로 만든 합성 자료입니다. 실제 문서나 사진, 개인 파일은 이 페이지에 하나도
+올라가 있지 않습니다.
 
-To retake them, run the app's preview server and drive it with Playwright; the
-capture script lives in the app repository's history rather than here, since it
-needs the app's fixtures to run.
+다시 찍으려면 앱의 프리뷰 서버를 띄우고 Playwright로 몰면 됩니다. 촬영 스크립트는 앱의
+합성 픽스처가 있어야 돌아가므로 여기가 아니라 앱 저장소에 둡니다.
 
-## Licence
+## 라이선스
 
-MIT, matching the app.
+MIT입니다. 앱과 같습니다. 다만 앱 **배포물**에는 다른 라이선스를 가진 구성 요소가 함께
+들어갑니다. 목록은
+[THIRD_PARTY_LICENSES.md](https://github.com/hyojunguy/hanji/blob/main/THIRD_PARTY_LICENSES.md)에
+있습니다.
